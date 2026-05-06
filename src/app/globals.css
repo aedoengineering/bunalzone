@@ -1,0 +1,211 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #0D0D0D;
+  --surface: #161616;
+  --surface-alt: #1E1E1E;
+  --border: rgba(255, 255, 255, 0.12);
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.70);
+  --text-muted: rgba(255, 255, 255, 0.50);
+  --accent: #22C55E;
+  --accent-soft: rgba(34, 197, 94, 0.20);
+  --brand: #B23A48;
+  --brand-soft: rgba(178, 58, 72, 0.20);
+  --warn: #F59E0B;
+  --danger: #EF4444;
+  --radius: 16px;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-border: var(--border);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-brand: var(--brand);
+  --color-warn: var(--warn);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--brand);
+  color: white;
+}
+
+/* Subtle grain / noise overlay for texture */
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.03) 1px, transparent 0);
+  background-size: 4px 4px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Hero gradient */
+.hero-glow {
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 0%, rgba(178, 58, 72, 0.25), transparent 70%),
+    radial-gradient(ellipse 40% 40% at 80% 30%, rgba(34, 197, 94, 0.10), transparent 70%);
+}
+
+/* Buttons */
+.btn-primary {
+  background: var(--brand);
+  color: white;
+  font-weight: 600;
+  padding: 14px 24px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  box-shadow: 0 8px 24px -8px rgba(178, 58, 72, 0.5);
+}
+.btn-primary:hover {
+  background: #c84352;
+  transform: translateY(-1px);
+  box-shadow: 0 12px 32px -8px rgba(178, 58, 72, 0.7);
+}
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: white;
+  font-weight: 600;
+  padding: 14px 24px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.btn-secondary:hover {
+  background: var(--surface);
+  border-color: rgba(255,255,255,0.25);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+/* Time slot grid */
+.slot {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 14px 8px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+.slot:hover:not(.slot-disabled):not(.slot-booked):not(.slot-selected) {
+  border-color: rgba(255,255,255,0.30);
+  background: var(--surface-alt);
+}
+.slot-selected {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: white;
+}
+.slot-booked {
+  background: rgba(239, 68, 68, 0.10);
+  border-color: rgba(239, 68, 68, 0.35);
+  color: var(--text-muted);
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+.slot-disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.slot-night {
+  position: relative;
+}
+.slot-night::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 6px;
+  height: 6px;
+  background: #f59e0b;
+  border-radius: 50%;
+}
+
+/* Inputs */
+.input {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: white;
+  padding: 12px 14px;
+  border-radius: 12px;
+  width: 100%;
+  font-size: 15px;
+  transition: border-color 0.15s ease;
+}
+.input:focus {
+  outline: none;
+  border-color: var(--brand);
+}
+
+/* Badge */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.badge-confirmed { color: var(--accent); border-color: rgba(34,197,94,0.35); background: rgba(34,197,94,0.10); }
+.badge-pending { color: var(--warn); border-color: rgba(245,158,11,0.35); background: rgba(245,158,11,0.10); }
+.badge-cancelled { color: var(--danger); border-color: rgba(239,68,68,0.35); background: rgba(239,68,68,0.10); }
+
+/* Animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.6s ease forwards; }
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.pulse-dot { animation: pulse-dot 1.6s ease-in-out infinite; }

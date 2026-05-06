@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(head -50)",
+      "Read(//c/Users/jun_a/AppData/Local/Temp/claude/E--APP-bunal-zone-website/1f8d0831-db77-4934-9e78-da8cc7259500/tasks/**)"
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Public can read availability (so the booking page works without auth)
+    match /reserved_slots/{slotId} {
+      allow read: if true;
+      allow write: if false; // only Cloud Functions write here
+    }
+
+    // Bookings: clients can read only their own (by clientId), no client writes.
+    match /bookings/{bookingId} {
+      allow read: if request.query.limit <= 100
+                  && resource.data.clientId == request.query.where[0][2];
+      allow write: if false;
+    }
+
+    // Pending payments are admin-only via Cloud Functions
+    match /payments_pending/{id} {
+      allow read, write: if false;
+    }
+  }
+}

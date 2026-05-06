@@ -1,0 +1,9 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Payment screenshots are only readable/writable via Cloud Functions
+    match /payment-proofs/{file} {
+      allow read, write: if false;
+    }
+  }
+}
